@@ -22,7 +22,7 @@ Có thể bật **GitHub Pages** (Settings → Pages → Deploy from branch → 
 ## Mỗi buổi học gồm
 
 1. **Mục tiêu học tập** và thanh phân bổ thời gian (LT / TH / KT), kèm đồng hồ buổi học.
-2. **Lý thuyết** — đọc từng mục, tick “đã đọc & có thể giảng lại”.
+2. **Lý thuyết** — giáo trình chuyên sâu theo từng buổi (mỗi mục 700–1.200 từ: khái niệm học thuật, ví dụ tính toán, case study, câu hỏi thảo luận, tài liệu đọc thêm). Có mục lục, ước lượng thời gian đọc, và **phiếu ôn nhanh** (bản rút gọn) ở cuối để ôn trước khi thi. Đọc từng mục, tick “đã đọc & có thể giảng lại”.
 3. **Thực hành** — viết sản phẩm ngay trên web (tự động lưu), tự chấm theo tiêu chí.
 4. **Quiz cuối buổi** — chấm tự động, giải thích từng câu, cần ≥ 80%.
 5. **Tự học ngoài giờ** và **nhật ký “5 ý chính”**.
@@ -56,6 +56,9 @@ assets/style.css      giao diện (sáng/tối, responsive, in được)
 data/meta.js          khung 4 tuần, cấu hình gate, rubric
 data/week1..4.js      nội dung từng buổi + ngân hàng câu hỏi
 data/assess.js        quy tắc đánh giá, thuật ngữ, tài liệu, checklist
+data/theory/sNN.js    lý thuyết chuyên sâu của buổi NN (ghi đè bản rút gọn trong weekN.js; bản rút gọn được giữ làm “phiếu ôn nhanh”)
 ```
 
 Thêm/sửa nội dung: chỉnh các file trong `data/` (mỗi buổi là một lời gọi `COURSE.add({...})`; câu hỏi dùng helper `Q(chuyên đề, câu hỏi, đáp án đúng, [3 đáp án sai], giải thích)`).
+
+> **Lưu ý về độ tin cậy:** các chương HP4 (hàng không) là khung khái niệm theo thông lệ quốc tế (ICAO, EUROCONTROL…), cần đối chiếu với tài liệu của khách hàng và chuyên gia nghiệp vụ (SME). Số liệu gắn nhãn “giả định/minh hoạ” là số tự đặt để tính toán; các vụ việc thực tế và văn bản pháp luật cần kiểm chứng lại với nguồn gốc trước khi trích dẫn.

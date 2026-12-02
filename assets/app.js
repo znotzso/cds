@@ -18,6 +18,7 @@
 
   /* ---------- helpers on course ---------- */
   var SES = C.sessions;
+  Object.keys(C.deep || {}).forEach(function (k) { var d = C.deep[k]; if (SES[k] && d && d.length) { SES[k].recap = SES[k].theory; SES[k].theory = d; } });
   var IDS = Object.keys(SES).map(Number).sort(function (a, b) { return a - b; });
   function weekOf(w) { return C.weeks.filter(function (x) { return x.n === w; })[0]; }
   function gateSession(w) { return weekOf(w).sessions.filter(function (i) { return SES[i].gate; })[0]; }
@@ -199,9 +200,13 @@
     if (s.gate) h += pageGateBody(id);
     else {
       if ((s.theory || []).length) {
-        h += '<h2>Lý thuyết</h2>' + s.theory.map(function (t, i) {
-          return '<details class="sec ' + (st.read[i] ? 'read' : '') + '"' + (i === 0 ? ' open' : '') + '><summary>' + esc(t.t) + '<span class="rd">' + (st.read[i] ? '✓ đã đọc' : '') + '</span></summary><div class="body">' + t.h + '<label class="check"><input type="checkbox" data-a="read" data-i="' + i + '"' + (st.read[i] ? ' checked' : '') + '> <span>Tôi đã đọc, hiểu và có thể giảng lại mục này.</span></label></div></details>';
+        var words = s.theory.reduce(function (a, t) { return a + t.h.replace(/<[^>]+>/g, ' ').split(/\s+/).length; }, 0);
+        h += '<h2>Lý thuyết<span class="rt">≈ ' + Math.max(5, Math.round(words / 170)) + ' phút đọc kỹ · ' + s.theory.length + ' mục</span></h2>';
+        if (s.theory.length > 2) h += '<div class="toc"><b>Mục lục</b>' + s.theory.map(function (t, i) { return '<a href="#" data-a="goto" data-i="' + i + '">' + (i + 1) + '. ' + esc(t.t) + '</a>'; }).join('') + '</div><div class="row"><button class="sec" data-a="toggleall">Mở / thu gọn tất cả</button></div>';
+        h += s.theory.map(function (t, i) {
+          return '<details class="sec ' + (st.read[i] ? 'read' : '') + '" id="th' + i + '"' + (i === 0 ? ' open' : '') + '><summary>' + (i + 1) + '. ' + esc(t.t) + '<span class="rd">' + (st.read[i] ? '✓ đã đọc' : '') + '</span></summary><div class="body">' + t.h + '<label class="check"><input type="checkbox" data-a="read" data-i="' + i + '"' + (st.read[i] ? ' checked' : '') + '> <span>Tôi đã đọc, hiểu và có thể giảng lại mục này.</span></label></div></details>';
         }).join('');
+        if (s.recap && s.recap.length) h += '<details class="sec"><summary>⚡ Phiếu ôn nhanh (bản rút gọn, dùng để ôn trước khi thi)</summary><div class="body">' + s.recap.map(function (t) { return '<h3>' + esc(t.t) + '</h3>' + t.h; }).join('') + '</div></details>';
       }
       if (s.practice) {
         var p = s.practice;
@@ -378,7 +383,9 @@
     if (e.target.id === 'menuBtn') document.body.classList.toggle('menu');
     if (e.target.id === 'scrim') document.body.classList.remove('menu');
     var b = e.target.closest('[data-a]'); if (!b) return; var a = b.dataset.a, id = current.match(/\/s\/(\d+)/); id = id ? +id[1] : null;
-    if (a === 'tstart') tstart(b.dataset.id, +b.dataset.s);
+    if (a === 'goto') { e.preventDefault(); var dd = $('#th' + b.dataset.i); if (dd) { dd.open = true; dd.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }
+    else if (a === 'toggleall') { var ds = $$('details.sec[id^=th]'); var anyClosed = ds.some(function (d) { return !d.open; }); ds.forEach(function (d) { d.open = anyClosed; }); }
+    else if (a === 'tstart') tstart(b.dataset.id, +b.dataset.s);
     else if (a === 'tstop') { var t = TIMERS[b.dataset.id]; if (t && t.iv) { clearInterval(t.iv); t.iv = null; } }
     else if (a === 'treset') { var t2 = TIMERS[b.dataset.id]; if (t2) { clearInterval(t2.iv); delete TIMERS[b.dataset.id]; } var el = $('#tm-' + b.dataset.id); if (el) { el.textContent = fmt(+b.dataset.s); el.classList.remove('low'); } }
     else if (a === 'qsubmit') {

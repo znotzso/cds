@@ -1,6 +1,7 @@
 /* Khung khoá học, cấu hình gate, rubric */
 window.COURSE = {
   sessions: {},
+  deep: {},
   extra: { 1: [], 2: [], 3: [], 4: [] },
   add: function (s) { this.sessions[s.id] = s; },
   meta: {

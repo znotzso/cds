@@ -122,3 +122,24 @@ textarea{min-height:150px;resize:vertical}
   details.sec{border:0}details.sec>summary{display:none}
   details.sec .body{display:block}
 }
+
+/* ---- Học liệu chuyên sâu (kiểu giáo trình) ---- */
+details.sec .body{line-height:1.8;max-width:82ch}
+details.sec .body h3{font-size:19px;margin:26px 0 8px;padding-top:4px;color:var(--brand)}
+details.sec .body h4{font-size:16px;margin:18px 0 6px}
+details.sec .body p{margin:10px 0}
+details.sec .body blockquote{margin:14px 0;padding:6px 16px;border-left:3px solid var(--line);color:var(--muted);font-style:italic}
+details.sec .body figure{margin:16px 0}
+details.sec .body figcaption,.cap{font-size:13.5px;color:var(--muted);margin-top:4px}
+details.sec .body sup{font-size:.75em;color:var(--brand)}
+.def{border:1px solid var(--brand);background:var(--brand-soft);padding:10px 14px;border-radius:8px;margin:14px 0}
+.eg{border:1px dashed var(--ok);background:var(--ok-soft);padding:10px 14px;border-radius:8px;margin:14px 0}
+.eg b.t,.def b.t,.disc b.t,.teach b.t,.refs b.t{display:block;margin-bottom:4px}
+.disc{border-left:4px solid #6b3fa0;background:rgba(107,63,160,.08);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0}
+.teach{border-left:4px solid var(--warn);background:var(--warn-soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0}
+.refs{font-size:14.5px;border-top:2px solid var(--line);margin-top:22px;padding-top:6px;color:var(--muted)}
+.formula{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--code);padding:8px 12px;border-radius:6px;margin:10px 0;overflow-x:auto}
+.toc{font-size:14.5px;border:1px solid var(--line);border-radius:10px;padding:8px 16px;background:var(--panel);margin:10px 0}
+.toc a{display:block;padding:2px 0}
+.rt{display:inline-block;font-size:13px;color:var(--muted);margin-left:8px;font-weight:400}
+@media print{details.sec .body{max-width:none}}
